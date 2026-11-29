@@ -8,10 +8,10 @@ export const siteConfig = {
   catchphrase: "深く根をはる本棚一株。\n肉厚な読書体験が実る場所。",
   description:
     "岩手県一関市のシェア型書店 tsugibooks TEN. にある一棚の本屋「めかぶ書房」。株式会社MEKABUが選書する蔵書目録と店主の書評を掲載しています。",
-  domain: "https://shobo.makabu.co.jp",
+  domain: "https://shobo.mekabu.co.jp",
 
   companyName: "株式会社MEKABU",
-  companyUrl: "https://makabu.co.jp/",
+  companyUrl: "https://mekabu.co.jp/",
 
   facilityName: "tsugibooks TEN.（シェア型書店）",
   postalCode: "021-0883",

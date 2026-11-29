@@ -3,7 +3,7 @@
 株式会社MEKABUが運営する一棚の本屋「めかぶ書房」（岩手県一関市 `tsugibooks TEN.` 内）の公式サイトです。
 Astro + Tailwind CSS + TypeScript で構築した静的サイトで、microCMSの書評コンテンツを取り込み、Cloudflare Pagesで公開します。
 
-- 本番URL: https://shobo.makabu.co.jp
+- 本番URL: https://shobo.mekabu.co.jp
 - 技術構成: Astro（静的出力） / Tailwind CSS v4 / TypeScript / microCMS / Cloudflare Pages
 
 ---
@@ -182,7 +182,7 @@ Cloudflare Pagesの本番環境では、プロジェクトの「Settings > Envir
 | Build output directory | `dist` |
 
 4. 「Environment variables」に `MICROCMS_SERVICE_DOMAIN` と `MICROCMS_API_KEY` を追加します。
-5. デプロイ完了後、「Custom domains」で `shobo.makabu.co.jp` を追加し、DNS（CNAME）を案内に従って設定します。
+5. デプロイ完了後、「Custom domains」で `shobo.mekabu.co.jp` を追加し、DNS（CNAME）を案内に従って設定します。
 
 ### 4.2 microCMS更新時にサイトを自動再ビルドするWebhookの設定
 
@@ -214,4 +214,4 @@ src/
         └── [id].astro
 ```
 
-本プロジェクトのディレクトリ構成・技術構成（Astro + Tailwind CSS + microCMS + Cloudflare Pages）は、将来的に株式会社MEKABUコーポレートサイト（`makabu.co.jp`）をリニューアルする際の標準アーキテクチャとしても流用できるよう、汎用的な構成にしています。
+本プロジェクトのディレクトリ構成・技術構成（Astro + Tailwind CSS + microCMS + Cloudflare Pages）は、将来的に株式会社MEKABUコーポレートサイト（`mekabu.co.jp`）をリニューアルする際の標準アーキテクチャとしても流用できるよう、汎用的な構成にしています。
