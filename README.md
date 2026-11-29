@@ -8,6 +8,31 @@ Astro + Tailwind CSS + TypeScript で構築した静的サイトで、microCMS�
 
 ---
 
+## 現在の状況（2026-11-29時点）／次回やること
+
+### 完了済み
+- サイト実装・初期データ（蔵書25冊・棚の風景・ファーストビュー写真）投入済み
+- GitHub（`kabumotohomare/mekabu_hp`）と連携したCloudflare Pagesで本番デプロイ済み（`main` push で自動再ビルド）
+- カスタムドメイン `https://shobo.mekabu.co.jp` 設定済み・SSL有効
+- `mekabu.co.jp` のDNSをConoHaからCloudflareへ移行済み（ネームサーバーは `anderson.ns.cloudflare.com` / `daphne.ns.cloudflare.com`）
+- 移行時にGoogle Workspaceのメール（MX）・Slack/Google所有権確認（TXT）は維持済み。動作確認済み
+- SPF（`v=spf1 include:_spf.google.com ~all`）・DKIM（`google._domainkey`）を追加し、Google Workspace側で認証開始済み（反映まで最大48時間）
+
+### 次回やること（優先順）
+1. **DKIMのステータス確認**: admin.google.com → Gmail設定 → メールの認証で、ステータスが「有効」になっているか確認する
+2. **microCMSのセットアップ**（README 3章）: 実際に書評記事を投稿できるようにする。未設定の間はサンプル書評2件が表示され続ける
+3. **microCMS Webhookの設定**（README 4.2節）: microCMS更新時にCloudflare Pagesを自動再ビルドさせる
+4. **不要になったGitHubリポジトリの整理**: Cloudflare Pagesの初回セットアップ時に誤って自動生成された `kabumotohomare/mekabu-hp`（ハイフン、こちらは未使用）を削除してよいか確認する
+5. 棚の在庫状況（`src/data/books.ts`）・推し本（`featured`）は実店舗の状況に合わせて適宜更新
+
+### 触った外部サービス（次回参照用）
+- GitHub: `kabumotohomare/mekabu_hp`
+- Cloudflare: Pagesプロジェクト（`mekabu-hp`内の正しい方）、DNSゾーン `mekabu.co.jp`
+- ConoHa: ドメイン登録・旧DNS管理（WING → ドメイン）
+- Google Workspace: admin.google.com でメール認証設定
+
+---
+
 ## 1. 開発環境のセットアップ
 
 ```bash
