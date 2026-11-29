@@ -1,0 +1,56 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getAllReviews, getRelatedBook } from "../../lib/microcms";
+
+const reviews = await getAllReviews();
+
+function formatDate(iso: string) {
+  const d = new Date(iso);
+  return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`;
+}
+
+const statusLabel = { available: "配架中", sold: "旅立ちました" } as const;
+---
+
+<BaseLayout title="書評" path="/reviews/" description="めかぶ書房の店主による書評一覧です。">
+  <section class="relative z-10">
+    <div class="mx-auto max-w-5xl px-6 py-20 sm:px-8 sm:py-28">
+      <h1 class="font-mincho text-sm tracking-[0.2em] text-ink-sub">
+        <span class="mb-2 block h-px w-8 bg-rule"></span>
+        書評
+      </h1>
+
+      <ul class="mt-10">
+        {reviews.map((review) => {
+          const relatedBook = getRelatedBook(review);
+          return (
+            <li class="border-b border-dotted border-rule py-6">
+              <a href={`/reviews/${review.id}/`} class="group block">
+                <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                  <h2 class="font-mincho text-lg text-ink transition-colors group-hover:text-accent sm:text-xl">
+                    {review.title}
+                  </h2>
+                  <span class="shrink-0 text-[12px] tracking-wider text-ink-sub">
+                    {formatDate(review.publishedAt)}
+                  </span>
+                </div>
+                <p class="mt-1 text-[13px] text-ink-sub">
+                  {review.bookTitle}
+                  {review.author && <span>（{review.author}）</span>}
+                  {relatedBook && (
+                    <span class="ml-2 text-[11px] tracking-wider text-muted">
+                      [ {statusLabel[relatedBook.status === "sold" ? "sold" : "available"]} ]
+                    </span>
+                  )}
+                </p>
+                {review.excerpt && (
+                  <p class="prose-editorial mt-3 text-[14px] text-ink-sub">{review.excerpt}</p>
+                )}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

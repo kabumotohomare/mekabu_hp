@@ -1,0 +1,95 @@
+---
+import { galleryPhotos } from "../data/gallery";
+---
+
+<section id="gallery" class="relative z-10 border-b border-rule">
+  <div class="mx-auto max-w-5xl px-6 py-20 sm:px-8 sm:py-28">
+    <h2 class="font-mincho text-sm tracking-[0.2em] text-ink-sub">
+      <span class="mb-2 block h-px w-8 bg-rule"></span>
+      棚の風景
+    </h2>
+
+    <div class="mt-10 grid grid-cols-2 gap-px bg-rule sm:grid-cols-3" data-gallery>
+      {galleryPhotos.map((photo, i) => (
+        <button
+          type="button"
+          class="group relative aspect-[4/3] overflow-hidden bg-paper-sub"
+          data-gallery-trigger
+          data-src={photo.src}
+          data-alt={photo.alt}
+          data-caption={photo.caption ?? ""}
+          aria-label={`${photo.alt}を拡大表示`}
+        >
+          <img
+            src={photo.src}
+            alt={photo.alt}
+            loading={i === 0 ? "eager" : "lazy"}
+            class="h-full w-full object-cover transition-opacity duration-300 group-hover:opacity-80"
+          />
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <div
+    data-gallery-modal
+    class="fixed inset-0 z-[60] hidden items-center justify-center bg-ink/90 p-6"
+    role="dialog"
+    aria-modal="true"
+    aria-label="棚の写真拡大表示"
+  >
+    <button
+      type="button"
+      data-gallery-close
+      class="absolute right-6 top-6 font-mincho text-sm tracking-widest text-paper hover:text-accent"
+      aria-label="閉じる"
+    >
+      閉じる ×
+    </button>
+    <figure class="max-h-full max-w-3xl">
+      <img data-gallery-image src="" alt="" class="max-h-[75vh] w-auto" />
+      <figcaption data-gallery-caption class="mt-4 text-center font-mincho text-[13px] tracking-wider text-paper/80"></figcaption>
+    </figure>
+  </div>
+</section>
+
+<script>
+  const modal = document.querySelector<HTMLElement>("[data-gallery-modal]");
+  const image = document.querySelector<HTMLImageElement>("[data-gallery-image]");
+  const caption = document.querySelector<HTMLElement>("[data-gallery-caption]");
+  const closeBtn = document.querySelector<HTMLElement>("[data-gallery-close]");
+  const triggers = document.querySelectorAll<HTMLElement>("[data-gallery-trigger]");
+
+  function openModal(src: string, alt: string, captionText: string) {
+    if (!modal || !image || !caption) return;
+    image.src = src;
+    image.alt = alt;
+    caption.textContent = captionText;
+    modal.classList.remove("hidden");
+    modal.classList.add("flex");
+  }
+
+  function closeModal() {
+    if (!modal) return;
+    modal.classList.add("hidden");
+    modal.classList.remove("flex");
+  }
+
+  triggers.forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      openModal(
+        trigger.dataset.src ?? "",
+        trigger.dataset.alt ?? "",
+        trigger.dataset.caption ?? "",
+      );
+    });
+  });
+
+  closeBtn?.addEventListener("click", closeModal);
+  modal?.addEventListener("click", (e) => {
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeModal();
+  });
+</script>

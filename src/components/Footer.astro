@@ -1,0 +1,22 @@
+---
+import { siteConfig } from "../data/siteConfig";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="relative z-10 border-t border-rule bg-paper">
+  <div class="mx-auto flex max-w-5xl flex-col items-center gap-4 px-6 py-12 text-center sm:px-8">
+    <img
+      src="/images/brand/logo.jpg"
+      alt={siteConfig.siteName}
+      class="logo-blend h-10 w-auto opacity-90"
+    />
+    <p class="font-mincho text-[13px] tracking-wider text-ink-sub">
+      運営：
+      <a href={siteConfig.companyUrl} target="_blank" rel="noopener noreferrer" class="hover:text-accent">
+        {siteConfig.companyName}
+      </a>
+    </p>
+    <p class="text-[12px] text-muted">&copy; {year} MEKABU Inc.</p>
+  </div>
+</footer>

@@ -1,0 +1,98 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getAllReviews, getRelatedBook } from "../../lib/microcms";
+import { siteConfig } from "../../data/siteConfig";
+
+export async function getStaticPaths() {
+  const reviews = await getAllReviews();
+  return reviews.map((review, index) => ({
+    params: { id: review.id },
+    props: {
+      review,
+      prev: reviews[index - 1] ?? null,
+      next: reviews[index + 1] ?? null,
+    },
+  }));
+}
+
+const { review, prev, next } = Astro.props;
+const relatedBook = getRelatedBook(review);
+
+function formatDate(iso: string) {
+  const d = new Date(iso);
+  return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
+}
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Review",
+  headline: review.title,
+  datePublished: review.publishedAt,
+  author: {
+    "@type": "Organization",
+    name: siteConfig.siteName,
+  },
+  itemReviewed: {
+    "@type": "Book",
+    name: review.bookTitle,
+    ...(review.author ? { author: { "@type": "Person", name: review.author } } : {}),
+  },
+};
+---
+
+<BaseLayout
+  title={review.title}
+  path={`/reviews/${review.id}/`}
+  description={review.excerpt ?? review.title}
+  jsonLd={jsonLd}
+>
+  <article class="relative z-10">
+    <div class="mx-auto max-w-3xl px-6 py-20 sm:px-8 sm:py-28">
+      <p class="font-mincho text-[12px] tracking-widest text-ink-sub">
+        {formatDate(review.publishedAt)}
+      </p>
+      <h1 class="font-mincho mt-4 text-2xl leading-snug tracking-wide sm:text-3xl">
+        {review.title}
+      </h1>
+      <p class="mt-3 text-[14px] text-ink-sub">
+        {review.bookTitle}
+        {review.author && <span>（{review.author}）</span>}
+      </p>
+
+      <div class="prose-editorial mt-12 text-[15px] text-ink sm:text-base" set:html={review.content} />
+
+      {relatedBook && (
+        <div class="mt-16 border border-rule p-6">
+          <p class="font-mincho text-[12px] tracking-widest text-ink-sub">この本について</p>
+          <p class="mt-3 font-mincho text-base">{relatedBook.title}</p>
+          <p class="mt-2 text-[13px] text-ink-sub">
+            {relatedBook.status === "available"
+              ? "現在、tsugibooks TEN. の棚に配架中です。"
+              : "すでに旅立ち、棚には並んでいません。"}
+          </p>
+        </div>
+      )}
+
+      <nav class="mt-16 grid gap-4 border-t border-rule pt-8 sm:grid-cols-2">
+        <div>
+          {prev && (
+            <a href={`/reviews/${prev.id}/`} class="text-[13px] text-ink-sub hover:text-accent">
+              ← {prev.title}
+            </a>
+          )}
+        </div>
+        <div class="sm:text-right">
+          {next && (
+            <a href={`/reviews/${next.id}/`} class="text-[13px] text-ink-sub hover:text-accent">
+              {next.title} →
+            </a>
+          )}
+        </div>
+      </nav>
+
+      <a href="/reviews/" class="mt-10 inline-block font-mincho text-[13px] tracking-widest text-accent hover:underline">
+        ← 書評一覧へ戻る
+      </a>
+    </div>
+  </article>
+</BaseLayout>

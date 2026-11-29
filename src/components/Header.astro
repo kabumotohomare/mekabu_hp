@@ -1,0 +1,68 @@
+---
+import { siteConfig } from "../data/siteConfig";
+
+const navItems = [
+  { label: "一棚の思い", href: "/#about" },
+  { label: "棚の風景", href: "/#gallery" },
+  { label: "蔵書目録", href: "/#catalog" },
+  { label: "書評", href: "/reviews/" },
+  { label: "場所と時間", href: "/#access" },
+];
+
+const { instagram, x } = siteConfig.sns;
+---
+
+<header class="relative z-10 border-b border-rule bg-paper">
+  <div class="mx-auto flex max-w-5xl items-center justify-between gap-6 px-6 py-5 sm:px-8">
+    <a href="/" class="flex items-center gap-3 shrink-0">
+      <img
+        src="/images/brand/logo.jpg"
+        alt={siteConfig.siteName}
+        class="logo-blend h-12 w-auto sm:h-14"
+      />
+    </a>
+
+    <nav aria-label="メインナビゲーション" class="hidden md:block">
+      <ul class="flex flex-wrap items-center gap-x-7 gap-y-2 font-mincho text-[13px] tracking-wider text-ink-sub">
+        {navItems.map((item) => (
+          <li>
+            <a href={item.href} class="transition-colors hover:text-accent">
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    {(instagram || x) && (
+      <div class="flex items-center gap-4 text-ink-sub">
+        {instagram && (
+          <a href={instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="hover:text-accent">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" stroke="none" />
+            </svg>
+          </a>
+        )}
+        {x && (
+          <a href={x} target="_blank" rel="noopener noreferrer" aria-label="X" class="hover:text-accent">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M18.9 2H22l-7.6 8.7L22.8 22H16l-5.3-6.9L4.6 22H1.5l8.2-9.4L1 2h6.9l4.8 6.3L18.9 2Zm-2.2 18.2h1.7L7.4 3.7H5.6l11.1 16.5Z" />
+            </svg>
+          </a>
+        )}
+      </div>
+    )}
+  </div>
+
+  <nav aria-label="メインナビゲーション（モバイル）" class="block border-t border-rule md:hidden">
+    <ul class="mx-auto flex max-w-5xl flex-wrap justify-center gap-x-5 gap-y-2 px-6 py-3 font-mincho text-[12px] tracking-wider text-ink-sub">
+      {navItems.map((item) => (
+        <li>
+          <a href={item.href} class="hover:text-accent">{item.label}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>

@@ -1,0 +1,43 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import AboutSection from "../components/AboutSection.astro";
+import ShelfGallery from "../components/ShelfGallery.astro";
+import BookCatalog from "../components/BookCatalog.astro";
+import LatestReviews from "../components/LatestReviews.astro";
+import AccessInfo from "../components/AccessInfo.astro";
+import { siteConfig } from "../data/siteConfig";
+import { getAllReviews } from "../lib/microcms";
+
+const allReviews = await getAllReviews();
+const latestReviews = allReviews.slice(0, 3);
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BookStore",
+  name: siteConfig.siteName,
+  url: siteConfig.domain,
+  image: new URL("/images/brand/logo.jpg", siteConfig.domain).toString(),
+  description: siteConfig.description,
+  address: {
+    "@type": "PostalAddress",
+    postalCode: siteConfig.postalCode,
+    streetAddress: siteConfig.address,
+    addressCountry: "JP",
+  },
+  parentOrganization: {
+    "@type": "Organization",
+    name: siteConfig.companyName,
+    url: siteConfig.companyUrl,
+  },
+};
+---
+
+<BaseLayout title={siteConfig.siteName} path="/" jsonLd={jsonLd}>
+  <Hero />
+  <AboutSection />
+  <ShelfGallery />
+  <BookCatalog reviews={allReviews} />
+  <LatestReviews reviews={latestReviews} />
+  <AccessInfo />
+</BaseLayout>

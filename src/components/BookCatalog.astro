@@ -1,0 +1,137 @@
+---
+import { books, bookFormats } from "../data/books";
+import { findReviewByBookId, type Review } from "../lib/microcms";
+
+interface Props {
+  reviews: Review[];
+}
+
+const { reviews } = Astro.props;
+
+const visibleBooks = books.filter((b) => b.status !== "hidden");
+const featuredBooks = visibleBooks.filter((b) => b.featured && b.status === "available");
+---
+
+<section id="catalog" class="relative z-10 border-b border-rule">
+  <div class="mx-auto max-w-5xl px-6 py-20 sm:px-8 sm:py-28">
+    <h2 class="font-mincho text-sm tracking-[0.2em] text-ink-sub">
+      <span class="mb-2 block h-px w-8 bg-rule"></span>
+      蔵書目録
+    </h2>
+
+    {featuredBooks.length > 0 && (
+      <div class="mt-12">
+        <p class="font-mincho text-[13px] tracking-widest text-accent">店主の推し本</p>
+        <div class="mt-6 grid gap-6 sm:grid-cols-2">
+          {featuredBooks.map((book) => {
+            const review = findReviewByBookId(reviews, book.id);
+            return (
+              <div class="ex-libris p-6">
+                <p class="font-mincho text-[11px] tracking-[0.2em] text-muted">Ex Libris</p>
+                <p class="mt-3 font-mincho text-lg leading-snug">{book.title}</p>
+                <p class="mt-1 text-[12px] text-ink-sub">{book.format}</p>
+                {book.comment && (
+                  <p class="prose-editorial mt-4 text-[14px] text-ink-sub">{book.comment}</p>
+                )}
+                {review && (
+                  <a href={`/reviews/${review.id}/`} class="mt-4 inline-block text-[13px] text-accent hover:underline">
+                    書評を読む →
+                  </a>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    )}
+
+    <div class="mt-16 flex flex-wrap items-center justify-between gap-4 border-b border-dotted border-rule pb-4">
+      <div class="flex flex-wrap gap-x-5 gap-y-2" data-format-filter>
+        <button type="button" data-format="all" class="format-btn is-active font-mincho text-[13px] tracking-wider text-ink">
+          すべて
+        </button>
+        {bookFormats.map((format) => (
+          <button type="button" data-format={format} class="format-btn font-mincho text-[13px] tracking-wider text-ink-sub">
+            {format}
+          </button>
+        ))}
+      </div>
+
+      <label class="flex items-center gap-2 text-[13px] text-ink-sub">
+        <input type="checkbox" data-available-only class="h-3.5 w-3.5 accent-[#1E4D2B]" />
+        配架中のみ表示
+      </label>
+    </div>
+
+    <ul class="mt-2" data-book-list>
+      {visibleBooks.map((book) => {
+        const review = findReviewByBookId(reviews, book.id);
+        const isSold = book.status === "sold";
+        return (
+          <li
+            data-book-row
+            data-format={book.format}
+            data-status={book.status}
+            class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-dotted border-rule py-3"
+          >
+            <div class="flex flex-wrap items-baseline gap-x-3">
+              <span class={`font-mincho text-[15px] ${isSold ? "text-muted" : "text-ink"}`}>
+                {book.title}
+              </span>
+              {isSold && (
+                <span class="text-[11px] tracking-wider text-muted">[ 旅立ちました ]</span>
+              )}
+            </div>
+            <div class="flex items-baseline gap-4">
+              <span class="text-[12px] text-ink-sub">{book.format}</span>
+              {review && (
+                <a href={`/reviews/${review.id}/`} class="text-[12px] text-accent hover:underline">
+                  書評を読む →
+                </a>
+              )}
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>
+
+<script>
+  const list = document.querySelector<HTMLElement>("[data-book-list]");
+  const rows = document.querySelectorAll<HTMLElement>("[data-book-row]");
+  const formatButtons = document.querySelectorAll<HTMLButtonElement>(".format-btn");
+  const availableOnly = document.querySelector<HTMLInputElement>("[data-available-only]");
+
+  let currentFormat = "all";
+
+  function applyFilter() {
+    rows.forEach((row) => {
+      const matchesFormat = currentFormat === "all" || row.dataset.format === currentFormat;
+      const matchesStatus = !availableOnly?.checked || row.dataset.status === "available";
+      row.classList.toggle("hidden", !(matchesFormat && matchesStatus));
+    });
+  }
+
+  formatButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      currentFormat = btn.dataset.format ?? "all";
+      formatButtons.forEach((b) => {
+        b.classList.toggle("is-active", b === btn);
+        b.classList.toggle("text-ink", b === btn);
+        b.classList.toggle("text-ink-sub", b !== btn);
+      });
+      applyFilter();
+    });
+  });
+
+  availableOnly?.addEventListener("change", applyFilter);
+</script>
+
+<style>
+  .format-btn.is-active {
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-underline-offset: 4px;
+  }
+</style>

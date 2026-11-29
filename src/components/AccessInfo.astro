@@ -1,0 +1,66 @@
+---
+import { siteConfig } from "../data/siteConfig";
+
+const rows = [
+  { label: "店名", value: siteConfig.siteName },
+  { label: "場所", value: siteConfig.facilityName },
+  { label: "住所", value: `〒${siteConfig.postalCode} ${siteConfig.address}` },
+  ...(siteConfig.shelfLocation ? [{ label: "棚の位置", value: siteConfig.shelfLocation }] : []),
+  { label: "営業時間", value: siteConfig.businessHours },
+  { label: "定休日", value: siteConfig.regularHoliday },
+  {
+    label: "運営",
+    value: siteConfig.companyName,
+    href: siteConfig.companyUrl,
+  },
+];
+---
+
+<section id="access" class="relative z-10 border-b border-rule">
+  <div class="mx-auto max-w-5xl px-6 py-20 sm:px-8 sm:py-28">
+    <h2 class="font-mincho text-sm tracking-[0.2em] text-ink-sub">
+      <span class="mb-2 block h-px w-8 bg-rule"></span>
+      場所と時間
+    </h2>
+
+    <div class="mt-10 grid gap-10 md:grid-cols-2 md:gap-14">
+      <div>
+        <div class="aspect-[4/3] w-full overflow-hidden border border-rule">
+          <iframe
+            src={siteConfig.googleMapsEmbedUrl}
+            class="h-full w-full grayscale-[25%] saturate-[60%]"
+            style="border:0;"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="めかぶ書房の地図"
+          ></iframe>
+        </div>
+        <a
+          href={siteConfig.googleMapsShareUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-4 inline-block border border-rule px-5 py-2 font-mincho text-[13px] tracking-widest text-ink-sub transition-colors hover:border-accent hover:text-accent"
+        >
+          Google マップで開く
+        </a>
+      </div>
+
+      <dl class="font-mincho text-[14px]">
+        {rows.map((row) => (
+          <div class="grid grid-cols-[6em_1fr] gap-4 border-b border-dotted border-rule py-3">
+            <dt class="text-ink-sub">{row.label}</dt>
+            <dd>
+              {row.href ? (
+                <a href={row.href} target="_blank" rel="noopener noreferrer" class="hover:text-accent">
+                  {row.value}
+                </a>
+              ) : (
+                row.value
+              )}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>

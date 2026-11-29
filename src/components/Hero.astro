@@ -1,0 +1,46 @@
+---
+import { siteConfig } from "../data/siteConfig";
+
+const lines = siteConfig.catchphrase.split("\n");
+---
+
+<section class="relative z-10 border-b border-rule bg-paper">
+  <div class="mx-auto max-w-5xl px-6 py-16 sm:px-8 sm:py-24">
+    <div class="flex flex-col items-center gap-12 md:flex-row md:items-start md:justify-between">
+      <div class="flex flex-col items-center gap-6 text-center md:items-start md:text-left">
+        <img
+          src="/images/brand/logo.jpg"
+          alt={siteConfig.siteName}
+          class="logo-blend h-20 w-auto sm:h-24"
+        />
+        <p class="font-mincho text-[13px] tracking-widest text-ink-sub">
+          一関・新大町 tsugibooks TEN. 内の一棚
+        </p>
+
+        {/* モバイル用：横書きキャッチコピー */}
+        <p class="font-mincho text-xl leading-relaxed tracking-wide md:hidden">
+          {lines.map((line) => <span class="block">{line}</span>)}
+        </p>
+      </div>
+
+      {/* PC用：縦書きキャッチコピー */}
+      <div class="hidden md:flex md:justify-center">
+        <div class="vertical-rl font-mincho text-2xl leading-[2.4] tracking-[0.15em] text-ink">
+          {lines.map((line) => <p>{line}</p>)}
+        </div>
+      </div>
+    </div>
+
+    {/* ファーストビュー写真（本の口絵のような一枚） */}
+    <div class="mt-16 flex justify-center sm:mt-20 md:justify-end">
+      <figure class="w-full max-w-[22rem] border border-rule p-2">
+        <img
+          src="/images/hero/hero.jpg"
+          alt="tsugibooks TEN. の入口"
+          class="aspect-[3/4] w-full object-cover"
+          loading="eager"
+        />
+      </figure>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f7f4ec;
+  --color-paper-sub: #efe9d8;
+  --color-ink: #1f2420;
+  --color-ink-sub: #545b55;
+  --color-accent: #1e4d2b;
+  --color-muted: #8c938d;
+  --color-rule: rgba(30, 77, 43, 0.18);
+
+  --font-mincho: "Shippori Mincho", "Noto Serif JP", serif;
+  --font-serif: "Noto Serif JP", "Shippori Mincho", serif;
+}
+
+html {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
+
+body {
+  font-family: var(--font-serif);
+  font-feature-settings: "palt";
+  letter-spacing: 0.02em;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.font-mincho {
+  font-family: var(--font-mincho);
+  font-feature-settings: "palt";
+}
+
+/* 紙の繊維感を出すための極薄ノイズオーバーレイ。全ページ共通で固定表示する。 */
+.paper-noise {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: multiply;
+}
+
+/* ロゴを背景の紙色に馴染ませる */
+.logo-blend {
+  mix-blend-mode: multiply;
+  filter: contrast(1.05);
+}
+
+/* 見出し全般の字間・游明朝的な静かな佇まい */
+.heading-tracked {
+  font-family: var(--font-mincho);
+  font-feature-settings: "palt";
+  letter-spacing: 0.1em;
+}
+
+/* PCのヒーローで使う縦書き組版 */
+.vertical-rl {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+/* 書評本文などの長文を紙の本のように読ませる */
+.prose-editorial {
+  max-width: 38em;
+  line-height: 1.9;
+  font-feature-settings: "palt";
+}
+
+.prose-editorial p {
+  margin-top: 1.6em;
+}
+
+.prose-editorial p:first-of-type {
+  margin-top: 0;
+}
+
+.prose-editorial h2,
+.prose-editorial h3 {
+  font-family: var(--font-mincho);
+  letter-spacing: 0.08em;
+  margin-top: 2.4em;
+  margin-bottom: 1em;
+}
+
+.prose-editorial blockquote {
+  margin: 2em 0;
+  padding: 0.2em 0 0.2em 1.4em;
+  border-left: 1px solid var(--color-rule);
+  color: var(--color-ink-sub);
+  font-style: normal;
+}
+
+.prose-editorial a {
+  color: var(--color-accent);
+  text-underline-offset: 3px;
+}
+
+.prose-editorial strong {
+  font-weight: 600;
+}
+
+.prose-editorial ul,
+.prose-editorial ol {
+  margin: 1.6em 0;
+  padding-left: 1.4em;
+}
+
+.prose-editorial li {
+  margin-top: 0.6em;
+}
+
+/* 蔵書票（Ex-Libris）風の二重罫線 */
+.ex-libris {
+  border: 1px solid var(--color-rule);
+  box-shadow: 0 0 0 5px var(--color-paper), 0 0 0 6px var(--color-rule);
+}
+
+@media print {
+  .paper-noise {
+    display: none;
+  }
+}
