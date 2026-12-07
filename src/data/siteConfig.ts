@@ -20,8 +20,10 @@ export const siteConfig = {
   // 空文字なら非表示、入力すれば表示
   shelfLocation: "",
 
-  businessHours: "営業時間情報は準備中です（tsugibooks TEN.の営業に準じます）",
-  regularHoliday: "定休日情報は準備中です",
+  businessHours:
+    "13時〜17時を目安に。tsugibooks TEN. は複数の棚主が交代で店番をするシェア型書店なので、時間は多少前後します。",
+  regularHoliday:
+    "この棚の店主がお店番をする日のみの営業です。予告なくお休みのこともあります。",
 
   googleMapsShareUrl: "https://maps.google.com/?q=岩手県一関市新大町128",
   googleMapsEmbedUrl:
