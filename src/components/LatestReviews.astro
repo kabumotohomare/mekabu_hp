@@ -23,15 +23,26 @@ function formatDate(iso: string) {
     <ul class="mt-10">
       {reviews.map((review) => (
         <li class="border-b border-dotted border-rule py-5">
-          <a href={`/reviews/${review.id}/`} class="group flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-            <span class="font-mincho text-base text-ink transition-colors group-hover:text-accent sm:text-lg">
-              {review.title}
-            </span>
-            <span class="shrink-0 text-[12px] tracking-wider text-ink-sub">
-              {formatDate(review.publishedAt)}
-            </span>
+          <a href={`/reviews/${review.id}/`} class="group flex gap-4">
+            {review.image && (
+              <img
+                src={review.image}
+                alt={`${review.bookTitle}の書影`}
+                class="ex-libris h-20 w-16 shrink-0 object-cover"
+              />
+            )}
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <span class="font-mincho text-base text-ink transition-colors group-hover:text-accent sm:text-lg">
+                  {review.title}
+                </span>
+                <span class="shrink-0 text-[12px] tracking-wider text-ink-sub">
+                  {formatDate(review.publishedAt)}
+                </span>
+              </div>
+              <p class="mt-1 text-[13px] text-ink-sub">{review.bookTitle}</p>
+            </div>
           </a>
-          <p class="mt-1 text-[13px] text-ink-sub">{review.bookTitle}</p>
         </li>
       ))}
     </ul>

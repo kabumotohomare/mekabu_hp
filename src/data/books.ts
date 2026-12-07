@@ -63,9 +63,6 @@ export const books: BookItem[] = [
     title: "未来が変わる！土中環境と有機土木",
     format: "ソフトカバー",
     status: "available",
-    featured: true,
-    comment:
-      "地面の下で起きていることに目を向けると、地上の風景の見え方が変わる一冊。地味で真面目な仕事ほど、実は一番おもしろい。",
   },
   {
     id: "book-07",
@@ -90,15 +87,15 @@ export const books: BookItem[] = [
     title: "ランナーが知っておくべき歩き方",
     format: "単行本",
     status: "available",
+    featured: true,
+    comment:
+      "「歩く」という何気ない動作に目を向けるだけで、走りも暮らしも変わる。一関の冬に、足もとから整える一冊。",
   },
   {
     id: "book-11",
     title: "コンセプトのつくりかた",
     format: "単行本",
     status: "available",
-    featured: true,
-    comment:
-      "「なぜ」をひとことで言えるまで削ぎ落とす作業の記録。言葉を仕事にするすべての人へ、静かに効く一冊です。",
   },
   {
     id: "book-12",
@@ -111,9 +108,6 @@ export const books: BookItem[] = [
     title: "コモンの再生",
     format: "単行本",
     status: "available",
-    featured: true,
-    comment:
-      "みんなのものを、もう一度みんなのものに戻すには。社会をほんの少し良くする、という当店の姿勢とまっすぐ重なる本です。",
   },
   {
     id: "book-14",
@@ -144,9 +138,6 @@ export const books: BookItem[] = [
     title: "論語と算盤",
     format: "単行本",
     status: "available",
-    featured: true,
-    comment:
-      "道理と利益は両立する、と説いた渋沢栄一の実践録。経営の書棚に一冊だけ置くなら、まずこれを。",
   },
   {
     id: "book-19",
@@ -159,12 +150,18 @@ export const books: BookItem[] = [
     title: "電通と博報堂は何をしているのか",
     format: "新書",
     status: "available",
+    featured: true,
+    comment:
+      "「代理店って結局何をしている会社なの？」という素朴な疑問から、顧客第一主義が生む光と闇までを軽妙な語り口で描く一冊。",
   },
   {
     id: "book-21",
     title: "歴史とは何か",
     format: "新書",
     status: "available",
+    featured: true,
+    comment:
+      "「歴史とは、現在と過去との尽きることのない対話である。」情報があふれる時代だからこそ、腰を据えて読みたい不朽の名著。",
   },
   {
     id: "book-22",
@@ -177,6 +174,9 @@ export const books: BookItem[] = [
     title: "任天堂ノスタルジー",
     format: "新書",
     status: "available",
+    featured: true,
+    comment:
+      "最先端の技術ではなく、すでにある枯れた技術の新しい組み合わせを。日本のモノづくりの原点に立ち返る一冊。",
   },
   {
     id: "book-24",

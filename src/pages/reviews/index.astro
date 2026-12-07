@@ -25,27 +25,36 @@ const statusLabel = { available: "配架中", sold: "旅立ちました" } as co
           const relatedBook = getRelatedBook(review);
           return (
             <li class="border-b border-dotted border-rule py-6">
-              <a href={`/reviews/${review.id}/`} class="group block">
-                <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                  <h2 class="font-mincho text-lg text-ink transition-colors group-hover:text-accent sm:text-xl">
-                    {review.title}
-                  </h2>
-                  <span class="shrink-0 text-[12px] tracking-wider text-ink-sub">
-                    {formatDate(review.publishedAt)}
-                  </span>
-                </div>
-                <p class="mt-1 text-[13px] text-ink-sub">
-                  {review.bookTitle}
-                  {review.author && <span>（{review.author}）</span>}
-                  {relatedBook && (
-                    <span class="ml-2 text-[11px] tracking-wider text-muted">
-                      [ {statusLabel[relatedBook.status === "sold" ? "sold" : "available"]} ]
-                    </span>
-                  )}
-                </p>
-                {review.excerpt && (
-                  <p class="prose-editorial mt-3 text-[14px] text-ink-sub">{review.excerpt}</p>
+              <a href={`/reviews/${review.id}/`} class="group flex gap-5">
+                {review.image && (
+                  <img
+                    src={review.image}
+                    alt={`${review.bookTitle}の書影`}
+                    class="ex-libris h-24 w-20 shrink-0 object-cover sm:h-28 sm:w-24"
+                  />
                 )}
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                    <h2 class="font-mincho text-lg text-ink transition-colors group-hover:text-accent sm:text-xl">
+                      {review.title}
+                    </h2>
+                    <span class="shrink-0 text-[12px] tracking-wider text-ink-sub">
+                      {formatDate(review.publishedAt)}
+                    </span>
+                  </div>
+                  <p class="mt-1 text-[13px] text-ink-sub">
+                    {review.bookTitle}
+                    {review.author && <span>（{review.author}）</span>}
+                    {relatedBook && (
+                      <span class="ml-2 text-[11px] tracking-wider text-muted">
+                        [ {statusLabel[relatedBook.status === "sold" ? "sold" : "available"]} ]
+                      </span>
+                    )}
+                  </p>
+                  {review.excerpt && (
+                    <p class="prose-editorial mt-3 text-[14px] text-ink-sub">{review.excerpt}</p>
+                  )}
+                </div>
               </a>
             </li>
           );
