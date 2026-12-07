@@ -13,7 +13,6 @@ export const siteConfig = {
   companyName: "株式会社MEKABU",
   companyUrl: "https://mekabu.co.jp/",
 
-  facilityName: "tsugibooks TEN.（シェア型書店）",
   postalCode: "021-0883",
   address: "岩手県一関市新大町128 tsugibooks TEN.内",
 
@@ -22,8 +21,7 @@ export const siteConfig = {
 
   businessHours:
     "13時〜17時を目安に。tsugibooks TEN. は複数の棚主が交代で店番をするシェア型書店なので、時間は多少前後します。",
-  regularHoliday:
-    "この棚の店主がお店番をする日のみの営業です。予告なくお休みのこともあります。",
+  regularHoliday: "店番がひとりもいない日はお休みになります。",
 
   googleMapsShareUrl: "https://maps.google.com/?q=岩手県一関市新大町128",
   googleMapsEmbedUrl:

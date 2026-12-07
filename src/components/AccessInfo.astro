@@ -3,7 +3,6 @@ import { siteConfig } from "../data/siteConfig";
 
 const rows = [
   { label: "店名", value: siteConfig.siteName },
-  { label: "場所", value: siteConfig.facilityName },
   { label: "住所", value: `〒${siteConfig.postalCode} ${siteConfig.address}` },
   ...(siteConfig.shelfLocation ? [{ label: "棚の位置", value: siteConfig.shelfLocation }] : []),
   { label: "営業時間", value: siteConfig.businessHours },
