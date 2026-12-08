@@ -8,26 +8,29 @@ Astro + Tailwind CSS + TypeScript で構築した静的サイトで、microCMS�
 
 ---
 
-## 現在の状況（2026-11-29時点）／次回やること
+## 現在の状況（2026-12-08時点）／次回やること
 
 ### 完了済み
 - サイト実装・初期データ（蔵書25冊・棚の風景・ファーストビュー写真）投入済み
-- GitHub（`kabumotohomare/mekabu_hp`）と連携したCloudflare Pagesで本番デプロイ済み（`main` push で自動再ビルド）
+- GitHub（`kabumotohomare/mekabu_hp`）と連携したCloudflareで本番デプロイ済み（`main` push で自動再ビルド。実体はWorkers（静的アセット）構成で、`npx wrangler deploy` を使用）
 - カスタムドメイン `https://shobo.mekabu.co.jp` 設定済み・SSL有効
 - `mekabu.co.jp` のDNSをConoHaからCloudflareへ移行済み（ネームサーバーは `anderson.ns.cloudflare.com` / `daphne.ns.cloudflare.com`）
 - 移行時にGoogle Workspaceのメール（MX）・Slack/Google所有権確認（TXT）は維持済み。動作確認済み
-- SPF（`v=spf1 include:_spf.google.com ~all`）・DKIM（`google._domainkey`）を追加し、Google Workspace側で認証開始済み（反映まで最大48時間）
+- SPF（`v=spf1 include:_spf.google.com ~all`）・DKIM（`google._domainkey`）を追加し、Google Workspace側で認証済み（DKIMステータス「有効」を確認済み）
+- サンプル書評 → Instagram投稿ベースの実書評4件（book-10, book-20, book-21, book-23）に差し替え済み
+- **microCMSのセットアップ完了**（README 3章）: サービスID `mekabu-shobo` で `reviews` APIを作成し、実書評4件を投入・公開済み。Cloudflare側の「ビルド > 変数とシークレット」に `MICROCMS_SERVICE_DOMAIN` / `MICROCMS_API_KEY`（GETのみ許可キー）を設定し、本番でもmicroCMS経由の表示に切り替え済み
+- **microCMS Webhookの設定完了**（README 4.2節）: microCMSの汎用Webhook（サービス種別「Cloudflare Pages」）からCloudflareのデプロイフックを呼び出す形で、書評の公開・更新時にサイトが自動再ビルドされるようにした
+- 不要リポジトリ（`kabumotohomare/mekabu-hp` ハイフン版）は確認したところ存在せず、対応不要だった
 
 ### 次回やること（優先順）
-1. **DKIMのステータス確認**: admin.google.com → Gmail設定 → メールの認証で、ステータスが「有効」になっているか確認する
-2. **microCMSのセットアップ**（README 3章）: 実際に書評記事を投稿できるようにする。未設定の間はサンプル書評2件が表示され続ける
-3. **microCMS Webhookの設定**（README 4.2節）: microCMS更新時にCloudflare Pagesを自動再ビルドさせる
-4. **不要になったGitHubリポジトリの整理**: Cloudflare Pagesの初回セットアップ時に誤って自動生成された `kabumotohomare/mekabu-hp`（ハイフン、こちらは未使用）を削除してよいか確認する
-5. 棚の在庫状況（`src/data/books.ts`）・推し本（`featured`）は実店舗の状況に合わせて適宜更新
+1. 今後、新しい書評を追加するときはmicroCMSの管理画面からそのまま投稿すればよい（Webhookで自動反映される）。手元の`.env`やCloudflareの変数は変更不要
+2. 棚の在庫状況（`src/data/books.ts`）・推し本（`featured`）は実店舗の状況に合わせて適宜更新
+3. microCMSの書き込み権限キー（データ投入時に一時発行したもの）はGETのみに変更済み。今後フルアクセスキーを使う場合は作業後に忘れず無効化する
 
 ### 触った外部サービス（次回参照用）
 - GitHub: `kabumotohomare/mekabu_hp`
-- Cloudflare: Pagesプロジェクト（`mekabu-hp`内の正しい方）、DNSゾーン `mekabu.co.jp`
+- Cloudflare: Workers & Pages プロジェクト `mekabu-hp`、DNSゾーン `mekabu.co.jp`
+- microCMS: サービスID `mekabu-shobo`（`reviews` API）
 - ConoHa: ドメイン登録・旧DNS管理（WING → ドメイン）
 - Google Workspace: admin.google.com でメール認証設定
 
@@ -149,7 +152,7 @@ public/images/
 
 ## 3. 書評（microCMS）の設定手順
 
-書評記事はmicroCMSで管理します。**環境変数を設定しなくても、サンプル書評2件（book-06・book-13向け）が自動表示されるため、設定前でも全画面の見た目を確認できます。**
+書評記事はmicroCMSで管理します（本番は設定済み。サービスID `mekabu-shobo` / `reviews` API）。**環境変数が未設定の場合のみ、`src/lib/microcms.ts` 内のフォールバック書評4件が自動表示されます。** これはmicroCMS未接続のローカル環境でも画面の見た目を確認できるようにするための仕組みです。
 
 ### 3.1 microCMSでサービス・API（エンドポイント）を作成する
 
