@@ -87,9 +87,6 @@ export const books: BookItem[] = [
     title: "ランナーが知っておくべき歩き方",
     format: "単行本",
     status: "available",
-    featured: true,
-    comment:
-      "「歩く」という何気ない動作に目を向けるだけで、走りも暮らしも変わる。一関の冬に、足もとから整える一冊。",
   },
   {
     id: "book-11",
@@ -102,6 +99,9 @@ export const books: BookItem[] = [
     title: "持続可能な資本主義",
     format: "単行本",
     status: "available",
+    featured: true,
+    comment:
+      "「もう十分稼いだから、これでいいよ」とは誰も言ってくれない。お金を超えた「信頼」の価値を問う一冊。",
   },
   {
     id: "book-13",
